@@ -339,7 +339,11 @@ Retry:
     Res = ParseReturnStatement();
     SemiError = "return";
     break;
-  case tok::kw_co_return:            // C++ Coroutines: co_return statement
+  case tok::kw_contract_assert:
+    Res = ParseContractAssertStatement();
+    SemiError = "contract_assert";
+    break;
+  case tok::kw_co_return: // C++ Coroutines: co_return statement
     Res = ParseReturnStatement();
     SemiError = "co_return";
     break;
@@ -598,6 +602,27 @@ StmtResult Parser::ParseExprStatement(ParsedStmtContext StmtCtx) {
     CurTok->setEofData(R.get());
 
   return R;
+}
+
+StmtResult Parser::ParseContractAssertStatement() {
+  assert(Tok.is(tok::kw_contract_assert) && "Expected 'contract_assert'");
+  SourceLocation AssertLoc = ConsumeToken();
+
+  BalancedDelimiterTracker Parens(*this, tok::l_paren);
+  if (Parens.expectAndConsume())
+    return StmtError();
+
+  ExprResult Predicate = ParseConditionalExpression();
+  if (Predicate.isInvalid()) {
+    Parens.skipToEnd();
+    return StmtError();
+  }
+
+  if (Parens.consumeClose())
+    return StmtError();
+
+  Diag(AssertLoc, diag::warn_contract_assert_unimplemented);
+  return Actions.ActOnNullStmt(AssertLoc);
 }
 
 StmtResult Parser::ParseSEHTryBlock() {

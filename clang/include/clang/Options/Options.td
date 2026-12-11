@@ -1837,6 +1837,11 @@ defm coroutines : BoolFOption<"coroutines",
           "Enable support for the C++ Coroutines">,
   NegFlag<SetFalse>>;
 
+defm experimental_contracts : BoolFOption<"experimental-contracts",
+  LangOpts<"Contracts">, DefaultFalse,
+  PosFlag<SetTrue, [], [], "Enable experimental C++ contracts">,
+  NegFlag<SetFalse>,  BothFlags<[], [ClangOption, CC1Option]>>;
+
 defm coro_aligned_allocation : BoolFOption<"coro-aligned-allocation",
   LangOpts<"CoroAlignedAllocation">, DefaultFalse,
   PosFlag<SetTrue, [], [ClangOption, CC1Option],

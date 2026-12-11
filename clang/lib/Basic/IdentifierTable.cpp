@@ -176,6 +176,9 @@ static KeywordStatus getKeywordStatusHelper(const LangOptions &LangOpts,
     return LangOpts.FixedPoint ? KS_Enabled : KS_Disabled;
   case KEYDEFERTS:
     return LangOpts.DeferTS ? KS_Enabled : KS_Disabled;
+  case KEYCONTRACTS:
+    return LangOpts.CPlusPlus26 && LangOpts.Contracts ? KS_Enabled
+                                                      : KS_Disabled;
   default:
     llvm_unreachable("Unknown KeywordStatus flag");
   }

@@ -7659,6 +7659,9 @@ void Clang::ConstructJob(Compilation &C, const JobAction &JA,
                    /*Default=*/false))
     CmdArgs.push_back("-fdefer-ts");
 
+  Args.AddLastArg(CmdArgs, options::OPT_fexperimental_contracts,
+                  options::OPT_fno_experimental_contracts);
+
   Args.AddLastArg(CmdArgs, options::OPT_fdouble_square_bracket_attributes,
                   options::OPT_fno_double_square_bracket_attributes);
 

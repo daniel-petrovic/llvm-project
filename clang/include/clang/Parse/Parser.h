@@ -7453,6 +7453,9 @@ public:
   /// Parse an expression statement.
   StmtResult ParseExprStatement(ParsedStmtContext StmtCtx);
 
+  /// Parse contract assert statement.
+  StmtResult ParseContractAssertStatement();
+
   /// ParseLabeledStatement - We have an identifier and a ':' after it.
   ///
   /// \verbatim

@@ -40,6 +40,9 @@
 #ifndef MODULES_KEYWORD
 #define MODULES_KEYWORD(X) KEYWORD(X,KEYMODULES)
 #endif
+#ifndef CONTRACTS_KEYWORD
+#define CONTRACTS_KEYWORD(X) KEYWORD(X,KEYCONTRACTS)
+#endif
 #ifndef TYPE_TRAIT
 #define TYPE_TRAIT(N,I,K) KEYWORD(I,K)
 #endif
@@ -280,6 +283,7 @@ PUNCTUATOR(greatergreatergreater, ">>>")
 //   KEYCXX20 - This is a C++ keyword introduced to C++ in C++20
 //   KEYMODULES - This is a keyword if the C++ extensions for modules
 //                are enabled.
+//   KEYCONTRACTS - This is a keyword if support for C++ contracts is enabled
 //   KEYGNU   - This is a keyword if GNU extensions are enabled
 //   KEYMS    - This is a keyword if Microsoft extensions are enabled
 //   KEYMSCOMPAT - This is a keyword if Microsoft compatibility mode is enabled
@@ -438,6 +442,9 @@ CXX20_KEYWORD(requires              , 0)
 
 // Not a CXX20_KEYWORD because it is disabled by -fno-char8_t.
 KEYWORD(char8_t                     , CHAR8SUPPORT)
+
+// C++26 keywords.
+CONTRACTS_KEYWORD(contract_assert)
 
 // C11 Extension
 KEYWORD(_Float16                    , KEYALL)
@@ -938,6 +945,7 @@ ANNOTATION(embed)
 #undef TYPE_TRAIT_1
 #undef TYPE_TRAIT
 #undef MODULES_KEYWORD
+#undef CONTRACTS_KEYWORD
 #undef CXX20_KEYWORD
 #undef CXX11_KEYWORD
 #undef KEYWORD
