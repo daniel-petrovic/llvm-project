@@ -2459,6 +2459,8 @@ CFGBlock *CFGBuilder::Visit(Stmt * S, AddStmtChoice asc,
     case Stmt::MemberExprClass:
       return VisitMemberExpr(cast<MemberExpr>(S), asc);
 
+    case Stmt::ContractAssertStmtClass: // contract assertions are currently
+                                        // ignored
     case Stmt::NullStmtClass:
       return Block;
 

@@ -8606,6 +8606,21 @@ TreeTransform<Derived>::TransformAttributedStmt(AttributedStmt *S,
                                             SubStmt.get());
 }
 
+template <typename Derived>
+StmtResult
+TreeTransform<Derived>::TransformContractAssertStmt(ContractAssertStmt *S) {
+  ExprResult Predicate = getDerived().TransformExpr(S->getPredicate());
+  if (Predicate.isInvalid()) {
+    return StmtError();
+  }
+
+  if (!getDerived().AlwaysRebuild() && Predicate.get() == S->getPredicate())
+    return S;
+
+  return getSema().ActOnContractAssertStmt(S->getBeginLoc(), Predicate.get(),
+                                           S->getEndLoc());
+}
+
 template<typename Derived>
 StmtResult
 TreeTransform<Derived>::TransformIfStmt(IfStmt *S) {

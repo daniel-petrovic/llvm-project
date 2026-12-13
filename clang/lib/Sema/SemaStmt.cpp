@@ -1831,6 +1831,23 @@ Sema::ActOnFinishSwitchStmt(SourceLocation SwitchLoc, Stmt *Switch,
   return SS;
 }
 
+StmtResult Sema::ActOnContractAssertStmt(SourceLocation AssertLoc,
+                                         Expr *Predicate,
+                                         SourceLocation RParenLoc) {
+  ExprResult PredicateResult = CheckBooleanCondition(AssertLoc, Predicate);
+  if (PredicateResult.isInvalid())
+    return StmtError();
+
+  Predicate = PredicateResult.get();
+  PredicateResult =
+      ActOnFinishFullExpr(Predicate, AssertLoc, /*DiscardedValue=*/false);
+  if (PredicateResult.isInvalid())
+    return StmtError();
+
+  return new (Context)
+      ContractAssertStmt(AssertLoc, RParenLoc, PredicateResult.get());
+}
+
 void
 Sema::DiagnoseAssignmentEnum(QualType DstType, QualType SrcType,
                              Expr *SrcExpr) {

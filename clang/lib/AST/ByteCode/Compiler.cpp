@@ -6885,6 +6885,8 @@ template <class Emitter> bool Compiler<Emitter>::visitStmt(const Stmt *S) {
     return visitAttributedStmt(cast<AttributedStmt>(S));
   case Stmt::CXXTryStmtClass:
     return visitCXXTryStmt(cast<CXXTryStmt>(S));
+  case Stmt::ContractAssertStmtClass: // contract assertions are currently
+                                      // ignored
   case Stmt::NullStmtClass:
     return true;
   // Always invalid statements.

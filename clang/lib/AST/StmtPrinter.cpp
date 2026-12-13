@@ -494,6 +494,14 @@ void StmtPrinter::VisitMSDependentExistsStmt(MSDependentExistsStmt *Node) {
   PrintRawCompoundStmt(Node->getSubStmt());
 }
 
+void StmtPrinter::VisitContractAssertStmt(ContractAssertStmt *Node) {
+  Indent() << "contract_assert(";
+  PrintExpr(Node->getPredicate());
+  OS << ");";
+  if (Policy.IncludeNewlines)
+    OS << NL;
+}
+
 void StmtPrinter::VisitGotoStmt(GotoStmt *Node) {
   Indent() << "goto " << Node->getLabel()->getName() << ";";
   if (Policy.IncludeNewlines) OS << NL;

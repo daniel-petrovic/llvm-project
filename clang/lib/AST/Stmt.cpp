@@ -1302,6 +1302,21 @@ ReturnStmt *ReturnStmt::CreateEmpty(const ASTContext &Ctx,
   return new (Mem) ReturnStmt(EmptyShell(), HasNRVOCandidate);
 }
 
+// ContractAssertStmt
+ContractAssertStmt::ContractAssertStmt(SourceLocation AssertLoc,
+                                       SourceLocation RParenLoc,
+                                       Expr *Predicate)
+    : Stmt(ContractAssertStmtClass), AssertLoc(AssertLoc), RParenLoc(RParenLoc),
+      Predicate(Predicate) {}
+
+void ContractAssertStmt::setPredicate(Expr *E) { Predicate = E; }
+
+Expr *ContractAssertStmt::getPredicate() { return cast<Expr>(Predicate); }
+
+const Expr *ContractAssertStmt::getPredicate() const {
+  return cast<Expr>(Predicate);
+}
+
 // CaseStmt
 CaseStmt *CaseStmt::Create(const ASTContext &Ctx, Expr *lhs, Expr *rhs,
                            SourceLocation caseLoc, SourceLocation ellipsisLoc,

@@ -328,6 +328,10 @@ void StmtProfiler::VisitReturnStmt(const ReturnStmt *S) {
 
 void StmtProfiler::VisitDeferStmt(const DeferStmt *S) { VisitStmt(S); }
 
+void StmtProfiler::VisitContractAssertStmt(const ContractAssertStmt *S) {
+  VisitStmt(S);
+}
+
 void StmtProfiler::VisitGCCAsmStmt(const GCCAsmStmt *S) {
   VisitStmt(S);
   ID.AddBoolean(S->isVolatile());

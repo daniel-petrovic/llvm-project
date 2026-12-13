@@ -6158,6 +6158,8 @@ static EvalStmtResult EvaluateStmt(StmtResult &Result, EvalInfo &Info,
     Info.FFDiag(S->getBeginLoc()) << S->getSourceRange();
     return ESR_Failed;
 
+  case Stmt::ContractAssertStmtClass: // contract assertions are currently
+                                      // ignored
   case Stmt::NullStmtClass:
     return ESR_Succeeded;
 

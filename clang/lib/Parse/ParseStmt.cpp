@@ -621,8 +621,13 @@ StmtResult Parser::ParseContractAssertStatement() {
   if (Parens.consumeClose())
     return StmtError();
 
+  StmtResult Result = Actions.ActOnContractAssertStmt(
+      AssertLoc, Predicate.get(), Parens.getCloseLocation());
+  if (Result.isInvalid())
+    return Result;
+
   Diag(AssertLoc, diag::warn_contract_assert_unimplemented);
-  return Actions.ActOnNullStmt(AssertLoc);
+  return Result;
 }
 
 StmtResult Parser::ParseSEHTryBlock() {

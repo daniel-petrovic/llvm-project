@@ -105,6 +105,7 @@ void CodeGenFunction::EmitStmt(const Stmt *S, ArrayRef<const Attr *> Attrs) {
   case Stmt::UnresolvedSYCLKernelCallStmtClass:
     llvm_unreachable("invalid statement class to emit generically");
   case Stmt::NullStmtClass:
+  case Stmt::ContractAssertStmtClass:
   case Stmt::CompoundStmtClass:
   case Stmt::DeclStmtClass:
   case Stmt::LabelStmtClass:
@@ -528,6 +529,7 @@ bool CodeGenFunction::EmitSimpleStmt(const Stmt *S,
   switch (S->getStmtClass()) {
   default:
     return false;
+  case Stmt::ContractAssertStmtClass:
   case Stmt::NullStmtClass:
     break;
   case Stmt::CompoundStmtClass:

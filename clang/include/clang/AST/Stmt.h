@@ -3248,6 +3248,40 @@ public:
   }
 };
 
+/// A C++ contract assertion statement.
+class ContractAssertStmt : public Stmt {
+  SourceLocation AssertLoc;
+  SourceLocation RParenLoc;
+  Stmt *Predicate;
+
+public:
+  explicit ContractAssertStmt(EmptyShell Empty)
+      : Stmt(ContractAssertStmtClass, Empty), Predicate(nullptr) {}
+
+  ContractAssertStmt(SourceLocation AssertLoc, SourceLocation RParenLoc,
+                     Expr *Predicate);
+
+  void setAssertLoc(SourceLocation Loc) { AssertLoc = Loc; }
+  void setRParenLoc(SourceLocation Loc) { RParenLoc = Loc; }
+  void setPredicate(Expr *E);
+
+  Expr *getPredicate();
+  const Expr *getPredicate() const;
+
+  SourceLocation getBeginLoc() const { return AssertLoc; }
+  SourceLocation getEndLoc() const { return RParenLoc; }
+
+  child_range children() { return child_range(&Predicate, &Predicate + 1); }
+
+  const_child_range children() const {
+    return const_child_range(&Predicate, &Predicate + 1);
+  }
+
+  static bool classof(const Stmt *S) {
+    return S->getStmtClass() == ContractAssertStmtClass;
+  }
+};
+
 /// DeferStmt - This represents a deferred statement.
 class DeferStmt : public Stmt {
   friend class ASTStmtReader;

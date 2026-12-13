@@ -338,6 +338,14 @@ void ASTStmtWriter::VisitDeferStmt(DeferStmt *S) {
   Code = serialization::STMT_DEFER;
 }
 
+void ASTStmtWriter::VisitContractAssertStmt(ContractAssertStmt *S) {
+  VisitStmt(S);
+  Record.AddSourceLocation(S->getBeginLoc());
+  Record.AddSourceLocation(S->getEndLoc());
+  Record.AddStmt(S->getPredicate());
+  Code = serialization::STMT_CONTRACT_ASSERT;
+}
+
 void ASTStmtWriter::VisitReturnStmt(ReturnStmt *S) {
   VisitStmt(S);
 

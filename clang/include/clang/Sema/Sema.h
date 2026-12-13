@@ -11333,6 +11333,9 @@ public:
   StmtResult ActOnFinishSwitchStmt(SourceLocation SwitchLoc, Stmt *Switch,
                                    Stmt *Body);
 
+  StmtResult ActOnContractAssertStmt(SourceLocation AssertLoc, Expr *Predicate,
+                                     SourceLocation RParenLoc);
+
   /// DiagnoseAssignmentEnum - Warn if assignment to enum is a constant
   /// integer not in the range of enum values.
   void DiagnoseAssignmentEnum(QualType DstType, QualType SrcType,

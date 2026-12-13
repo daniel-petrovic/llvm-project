@@ -2280,6 +2280,8 @@ CheckConstexprFunctionStmt(Sema &SemaRef, const FunctionDecl *Dcl, Stmt *S,
 
   // - its function-body shall be [...] a compound-statement that contains only
   switch (S->getStmtClass()) {
+  case Stmt::ContractAssertStmtClass: // contract assertions are currently
+                                      // ignored
   case Stmt::NullStmtClass:
     //   - null statements,
     return true;
